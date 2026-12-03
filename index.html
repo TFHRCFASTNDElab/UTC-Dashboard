@@ -47,6 +47,7 @@
         .filter-group { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
         .filter-group:last-child { border-bottom: none; }
         .filter-label { color: #94a3b8; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; width: 140px; flex-shrink: 0;}
+        .consortium-label { color: #94a3b8; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; width: 100px; margin-left: 16px; flex-shrink: 0; }
         
         .filter-pill { background: rgba(255,255,255,0.1); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.2); padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s; user-select: none; }
         .filter-pill:hover:not(:disabled) { background: rgba(255,255,255,0.2); }
@@ -54,8 +55,9 @@
         .filter-pill.active[data-group="focus"] { background: #3b82f6; border-color: #3b82f6; color: white; box-shadow: 0 0 8px rgba(59,130,246,0.5); }
         .filter-pill.active[data-group="keyword"] { background: #10b981; border-color: #10b981; color: white; box-shadow: 0 0 8px rgba(16,185,129,0.5); }
 
-        .center-select { background: rgba(255,255,255,0.1); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.3); padding: 6px 12px; border-radius: 6px; font-size: 13px; font-family: inherit; min-width: 300px; outline: none; cursor: pointer; appearance: auto;}
+        .center-select { background: rgba(255,255,255,0.1); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.3); padding: 6px 12px; border-radius: 6px; font-size: 13px; font-family: inherit; width: 450px; max-width: 100%; text-overflow: ellipsis; outline: none; cursor: pointer; appearance: auto;}
         .center-select option { background: #1e293b; color: white; }
+        .center-select:disabled { opacity: 0.45; cursor: not-allowed; }
 
         .clear-btn { background: #ef4444; color: white; border: none; padding: 8px 16px; border-radius: 6px; font-weight: bold; font-size: 13px; cursor: pointer; margin-top: 15px; float: right; transition: 0.2s;}
         .clear-btn:hover { background: #dc2626; }
@@ -197,6 +199,7 @@
             .overlap-arrow { display: none; }
             .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .map-layout, .chart-split-funding, .chart-split-focus, .chart-split-tech { grid-template-columns: 1fr; }
+            .consortium-label { margin-left: 0; }
         }
         @media (max-width: 640px) {
             .summary-grid { grid-template-columns: 1fr; }
@@ -279,6 +282,10 @@
                 <option value="EMPTY"></option>
                 <option value="ALL">All National Centers</option>
             </select>
+            <span class="consortium-label">Consortium:</span>
+            <select id="nationalConsortiumSelect" class="center-select" onchange="consortiumFilterChanged()" disabled>
+                <option value="EMPTY">Select a center first</option>
+            </select>
         </div>
         
         <div class="filter-group">
@@ -287,6 +294,10 @@
                 <option value="EMPTY"></option>
                 <option value="ALL">All Regional Centers</option>
             </select>
+            <span class="consortium-label">Consortium:</span>
+            <select id="regionalConsortiumSelect" class="center-select" onchange="consortiumFilterChanged()" disabled>
+                <option value="EMPTY">Select a center first</option>
+            </select>
         </div>
 
         <div class="filter-group">
@@ -294,6 +305,10 @@
             <select id="tier1Select" class="center-select" onchange="dropdownFilterChanged()">
                 <option value="EMPTY"></option>
                 <option value="ALL">All Tier 1 Centers</option>
+            </select>
+            <span class="consortium-label">Consortium:</span>
+            <select id="tier1ConsortiumSelect" class="center-select" onchange="consortiumFilterChanged()" disabled>
+                <option value="EMPTY">Select a center first</option>
             </select>
         </div>
 
@@ -12305,6 +12320,8 @@
         ];
 
         const utcLookup = {};
+        const utcConsortiumMap = {};
+        const utcByTier = { National: [], Regional: [], "Tier 1": [] };
         const totalUtcCount = rawUtcData.length;
         const totalUtcTiers = { National: 0, Regional: 0, "Tier 1": 0 };
 
@@ -12328,6 +12345,10 @@
             utcLookup[normKey(uName)] = info;
             if (cName) {
                 utcLookup[normKey(cName)] = info;
+            }
+            utcConsortiumMap[uName] = (center.consortium_members || []).map(normalizeUni).filter(Boolean);
+            if (utcByTier[center.tier]) {
+                utcByTier[center.tier].push(uName);
             }
         });
 
@@ -12526,7 +12547,10 @@
             focus: null,          
             nat: "EMPTY",
             reg: "EMPTY",
-            t1: "EMPTY",         
+            t1: "EMPTY",
+            natConsortium: "EMPTY",
+            regConsortium: "EMPTY",
+            t1Consortium: "EMPTY",         
             keyword: new Set(),
             search: ""
         };
@@ -12554,10 +12578,75 @@
             filterDashboard();
         }
 
+        function updateConsortiumDropdownForTier(tierName, centerVal, selectId, currentMemberVal) {
+            const selectEl = document.getElementById(selectId);
+            if (!selectEl) return "EMPTY";
+
+            if (centerVal === "EMPTY") {
+                selectEl.innerHTML = '<option value="EMPTY">Select a center first</option>';
+                selectEl.disabled = true;
+                return "EMPTY";
+            }
+
+            const targetUtcs = (centerVal === "ALL") ? (utcByTier[tierName] || []) : [centerVal];
+            const memberSet = new Set();
+            targetUtcs.forEach(u => {
+                (utcConsortiumMap[u] || []).forEach(m => memberSet.add(m));
+            });
+            const members = Array.from(memberSet).sort((a, b) => a.localeCompare(b));
+
+            const tierLower = tierName.toLowerCase();
+            const centerLower = centerVal.toLowerCase().trim();
+            const memberCounts = {};
+            projectData.forEach(p => {
+                if ((p.tier || "").toLowerCase().trim() !== tierLower) return;
+                if (centerVal !== "ALL" && (p.center || "").toLowerCase().trim() !== centerLower) return;
+                const instSet = new Set((p.pi_institutions || []).map(i => i.toLowerCase().trim()));
+                members.forEach(m => {
+                    if (instSet.has(m.toLowerCase().trim())) {
+                        memberCounts[m] = (memberCounts[m] || 0) + 1;
+                    }
+                });
+            });
+
+            selectEl.innerHTML = '';
+            const defaultOpt = document.createElement('option');
+            defaultOpt.value = 'EMPTY';
+            defaultOpt.text = 'All Consortium Members';
+            selectEl.add(defaultOpt);
+
+            members.forEach(m => {
+                const opt = document.createElement('option');
+                opt.value = m;
+                opt.text = `${m} [${memberCounts[m] || 0}]`;
+                selectEl.add(opt);
+            });
+
+            selectEl.disabled = false;
+            if (currentMemberVal !== "EMPTY" && members.includes(currentMemberVal)) {
+                selectEl.value = currentMemberVal;
+                return currentMemberVal;
+            }
+            selectEl.value = "EMPTY";
+            return "EMPTY";
+        }
+
         function dropdownFilterChanged() {
             filters.nat = document.getElementById("nationalSelect").value;
             filters.reg = document.getElementById("regionalSelect").value;
             filters.t1 = document.getElementById("tier1Select").value;
+
+            filters.natConsortium = updateConsortiumDropdownForTier("National", filters.nat, "nationalConsortiumSelect", filters.natConsortium);
+            filters.regConsortium = updateConsortiumDropdownForTier("Regional", filters.reg, "regionalConsortiumSelect", filters.regConsortium);
+            filters.t1Consortium = updateConsortiumDropdownForTier("Tier 1", filters.t1, "tier1ConsortiumSelect", filters.t1Consortium);
+
+            filterDashboard();
+        }
+
+        function consortiumFilterChanged() {
+            filters.natConsortium = document.getElementById("nationalConsortiumSelect").value;
+            filters.regConsortium = document.getElementById("regionalConsortiumSelect").value;
+            filters.t1Consortium = document.getElementById("tier1ConsortiumSelect").value;
             filterDashboard();
         }
 
@@ -12593,6 +12682,9 @@
             filters.nat = "EMPTY";
             filters.reg = "EMPTY";
             filters.t1 = "EMPTY";
+            filters.natConsortium = "EMPTY";
+            filters.regConsortium = "EMPTY";
+            filters.t1Consortium = "EMPTY";
             filters.keyword.clear();
             filters.search = "";
             overlapFocusIdx = null;
@@ -12600,6 +12692,9 @@
             document.getElementById("nationalSelect").value = "EMPTY";
             document.getElementById("regionalSelect").value = "EMPTY";
             document.getElementById("tier1Select").value = "EMPTY";
+            updateConsortiumDropdownForTier("National", "EMPTY", "nationalConsortiumSelect", "EMPTY");
+            updateConsortiumDropdownForTier("Regional", "EMPTY", "regionalConsortiumSelect", "EMPTY");
+            updateConsortiumDropdownForTier("Tier 1", "EMPTY", "tier1ConsortiumSelect", "EMPTY");
             const sInp = document.getElementById("searchInput");
             if (sInp) sInp.value = "";
             const sClr = document.getElementById("searchClearBtn");
@@ -12853,9 +12948,21 @@
             if (filters.search) parts.push(`matching "${filters.search}"`);
             if (filters.keyword.size > 0) parts.push("tagged " + Array.from(filters.keyword).join(", "));
             if (filters.focus) parts.push("in " + (FOCUS_SHORT_MAP[filters.focus] || filters.focus));
-            if (filters.nat !== "EMPTY") parts.push(filters.nat === "ALL" ? "National UTCs" : filters.nat);
-            if (filters.reg !== "EMPTY") parts.push(filters.reg === "ALL" ? "Regional UTCs" : filters.reg);
-            if (filters.t1 !== "EMPTY") parts.push(filters.t1 === "ALL" ? "Tier 1 UTCs" : filters.t1);
+            if (filters.nat !== "EMPTY") {
+                let lbl = filters.nat === "ALL" ? "National UTCs" : filters.nat;
+                if (filters.natConsortium !== "EMPTY") lbl += ` (${filters.natConsortium})`;
+                parts.push(lbl);
+            }
+            if (filters.reg !== "EMPTY") {
+                let lbl = filters.reg === "ALL" ? "Regional UTCs" : filters.reg;
+                if (filters.regConsortium !== "EMPTY") lbl += ` (${filters.regConsortium})`;
+                parts.push(lbl);
+            }
+            if (filters.t1 !== "EMPTY") {
+                let lbl = filters.t1 === "ALL" ? "Tier 1 UTCs" : filters.t1;
+                if (filters.t1Consortium !== "EMPTY") lbl += ` (${filters.t1Consortium})`;
+                parts.push(lbl);
+            }
             return "projects " + parts.join(" · ");
         }
 
@@ -13206,18 +13313,28 @@
                     if (filters.nat !== "EMPTY" || filters.reg !== "EMPTY" || filters.t1 !== "EMPTY") {
                         let projTier = (proj.tier || "").toLowerCase().trim();
                         let pCenter = (proj.center || "").toLowerCase().trim();
+                        let projInstsLower = (proj.pi_institutions || []).map(i => i.toLowerCase().trim());
 
                         let passNat = false;
                         if (filters.nat === "ALL") passNat = (projTier === "national");
                         else if (filters.nat !== "EMPTY") passNat = (projTier === "national" && pCenter === filters.nat.toLowerCase().trim());
+                        if (passNat && filters.natConsortium !== "EMPTY") {
+                            passNat = projInstsLower.includes(filters.natConsortium.toLowerCase().trim());
+                        }
 
                         let passReg = false;
                         if (filters.reg === "ALL") passReg = (projTier === "regional");
                         else if (filters.reg !== "EMPTY") passReg = (projTier === "regional" && pCenter === filters.reg.toLowerCase().trim());
+                        if (passReg && filters.regConsortium !== "EMPTY") {
+                            passReg = projInstsLower.includes(filters.regConsortium.toLowerCase().trim());
+                        }
 
                         let passT1 = false;
                         if (filters.t1 === "ALL") passT1 = (projTier === "tier 1");
                         else if (filters.t1 !== "EMPTY") passT1 = (projTier === "tier 1" && pCenter === filters.t1.toLowerCase().trim());
+                        if (passT1 && filters.t1Consortium !== "EMPTY") {
+                            passT1 = projInstsLower.includes(filters.t1Consortium.toLowerCase().trim());
+                        }
 
                         matchDropdown = (passNat || passReg || passT1);
                     }
