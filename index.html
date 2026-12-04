@@ -226,7 +226,7 @@
     <section class="summary-banner">
         <div class="summary-banner-header">
             <h2 class="summary-banner-title">The portfolio at a glance</h2>
-            <span id="summaryModePill" class="summary-mode-pill">Full Portfolio</span>
+            <span id="summaryModePill" class="summary-mode-pill">No Selection</span>
         </div>
         <div class="summary-grid">
             <div class="kpi-card">
@@ -12937,7 +12937,7 @@
         let currentTechKeys = [];
 
         function getActiveFilterContextLabel(isDefault) {
-            if (isDefault) return "research projects in portfolio";
+            if (isDefault) return "research projects (no filter selected)";
             let parts = [];
             if (filters.search) parts.push(`matching "${filters.search}"`);
             if (filters.keyword.size > 0) parts.push("tagged " + Array.from(filters.keyword).join(", "));
@@ -13022,7 +13022,7 @@
             // 1. Update Portfolio Summary Banner (Figure 5)
             const modePill = document.getElementById('summaryModePill');
             if (isDefault) {
-                modePill.innerText = "Full Portfolio";
+                modePill.innerText = "No Selection";
                 modePill.classList.remove("filtered");
             } else {
                 modePill.innerText = "Filtered View";
@@ -13035,9 +13035,9 @@
                 : `matching projects (of ${projectData.length.toLocaleString()} total)`;
 
             if (isDefault) {
-                document.getElementById('kpiUtcs').innerText = totalUtcCount;
-                document.getElementById('kpiUtcsLabel').innerText = `UTCs: ${totalUtcTiers.National} National · ${totalUtcTiers.Regional} Regional · ${totalUtcTiers["Tier 1"]} Tier 1`;
-                document.getElementById('summaryFootnote').innerText = `Source: UTC Project Dashboard dataset. Project records are loaded for ${loadedCentersCount} of the ${totalUtcCount} centers so far.`;
+                document.getElementById('kpiUtcs').innerText = "0";
+                document.getElementById('kpiUtcsLabel').innerText = "contributing UTCs: 0 National · 0 Regional · 0 Tier 1";
+                document.getElementById('summaryFootnote').innerText = "No filters selected. Choose a center, focus area, keyword, or search term to view matching projects.";
             } else {
                 let cNat = 0, cReg = 0, cT1 = 0;
                 Object.values(centerTierMap).forEach(t => {
@@ -13270,7 +13270,7 @@
                 let shouldShow = false;
 
                 if (isDefault) {
-                    shouldShow = true;
+                    shouldShow = false;
                 } else {
                     // 1. Focus Area Matching
                     let matchFocus = true;
@@ -13390,12 +13390,19 @@
 
             if (activeProjects.length === 0) {
                 const emptyTr = document.createElement('tr');
-                emptyTr.innerHTML = `
-                    <td colspan="12" style="text-align: center; padding: 40px; color: #64748b; font-size: 14px;">
-                        <strong>No projects match the selected filter criteria.</strong><br>
-                        <span style="font-size: 12px; color: #94a3b8;">Try clearing one of your filters or click "Reset All Filters" to view all records.</span>
-                    </td>
-                `;
+                emptyTr.innerHTML = isDefault
+                    ? `
+                        <td colspan="12" style="text-align: center; padding: 40px; color: #64748b; font-size: 14px;">
+                            <strong>No filter selected.</strong><br>
+                            <span style="font-size: 12px; color: #94a3b8;">Select a center, focus area, keyword, or enter a search term above to view matching projects.</span>
+                        </td>
+                    `
+                    : `
+                        <td colspan="12" style="text-align: center; padding: 40px; color: #64748b; font-size: 14px;">
+                            <strong>No projects match the selected filter criteria.</strong><br>
+                            <span style="font-size: 12px; color: #94a3b8;">Try clearing one of your filters or click "Reset All Filters" to reset your selection.</span>
+                        </td>
+                    `;
                 tbody.appendChild(emptyTr);
             }
 
