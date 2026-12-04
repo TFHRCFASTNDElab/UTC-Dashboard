@@ -379,7 +379,7 @@
             <div class="analytics-tabs">
                 <button class="tab-btn active" data-tab="funding" onclick="switchAnalyticsTab('funding', this)">Funding &amp; Project Count</button>
                 <button class="tab-btn" data-tab="focus" onclick="switchAnalyticsTab('focus', this)">Leading Focus Area</button>
-                <button class="tab-btn" data-tab="tech" onclick="switchAnalyticsTab('tech', this)">Leading Technology</button>
+                <button class="tab-btn" data-tab="tech" onclick="switchAnalyticsTab('tech', this)" style="display: none;">Leading Technology</button>
                 <button class="tab-btn" data-tab="overlap" onclick="switchAnalyticsTab('overlap', this)">Overlap &amp; Synergy</button>
             </div>
         </div>
@@ -412,16 +412,10 @@
 
         <!-- Tab 2: Leading Focus Area (Figure 3) -->
         <div id="tab-focus" class="tab-pane">
-            <div class="chart-split-focus">
-                <div class="chart-card-inner">
-                    <div class="chart-title">Projects by Focus Area</div>
-                    <div class="chart-canvas-wrap" style="height: 310px;">
-                        <canvas id="focusChart"></canvas>
-                    </div>
-                </div>
-                <div class="insight-callout-box">
-                    <div id="focusTopPct" class="big-pct" style="color:#0f172a;">0%</div>
-                    <div id="focusTopDesc" class="big-pct-desc">No matching projects.</div>
+            <div class="chart-card-inner">
+                <div class="chart-title">Projects by Focus Area</div>
+                <div class="chart-canvas-wrap" style="height: 310px;">
+                    <canvas id="focusChart"></canvas>
                 </div>
             </div>
         </div>
@@ -13138,18 +13132,6 @@
             const focusColors = sortedFocus.map((_, idx) => idx === 0 ? '#0f172a' : '#3b82f6');
             const maxFocusCount = Math.max(1, ...focusCounts);
 
-            if (sortedFocus.length > 0 && count > 0) {
-                const topKey = sortedFocus[0][0];
-                const topObj = sortedFocus[0][1];
-                const topPct = Math.round((topObj.count / count) * 100);
-                const descPhrase = FOCUS_DESC_MAP[topKey] || `focus on ${FOCUS_SHORT_MAP[topKey] || topKey}`;
-                document.getElementById('focusTopPct').innerText = topPct + "%";
-                document.getElementById('focusTopDesc').innerText = `of projects ${descPhrase} (${formatMoneyShort(topObj.fed)} federal)`;
-            } else {
-                document.getElementById('focusTopPct').innerText = "0%";
-                document.getElementById('focusTopDesc').innerText = "No matching projects in current filter.";
-            }
-
             if (!focusChartInst) {
                 const ctx = document.getElementById('focusChart').getContext('2d');
                 focusChartInst = new Chart(ctx, {
@@ -13693,18 +13675,15 @@
                 fedSum += p.fedNum;
                 nonFedSum += p.nonFedNum;
             });
-            const activePairs = getActiveSimilarityPairs();
-            const maxSim = activePairs.length > 0 ? activePairs[0].score : 0;
 
             const kpis = [
                 { label: "Projects", val: rows.length.toLocaleString() },
                 { label: "UTCs", val: centers.size.toLocaleString() },
                 { label: "Institutions", val: insts.size.toLocaleString() },
                 { label: "Federal Funding", val: formatMoneyShort(fedSum) },
-                { label: "Non-Fed Match", val: formatMoneyShort(nonFedSum) },
-                { label: "Highest Similarity", val: `${maxSim}%` }
+                { label: "Non-Fed Match", val: formatMoneyShort(nonFedSum) }
             ];
-            const cardW = (pageW - 64 - 50) / 6;
+            const cardW = (pageW - 64 - 40) / 5;
             kpis.forEach((k, idx) => {
                 const x = 32 + idx * (cardW + 10);
                 doc.setFillColor(241, 245, 249);
@@ -13728,14 +13707,13 @@
                 p.what || '',
                 (p.pi_names || []).slice(0, 3).join(', ') + ((p.pi_names || []).length > 3 ? ' et al.' : ''),
                 p.fed || '$0',
-                p.dates || '',
-                getSimilaritySummaryText(p.idx)
+                p.dates || ''
             ]);
 
             doc.autoTable({
                 startY: 130,
                 margin: { left: 32, right: 32, bottom: 32 },
-                head: [['Center (Tier)', 'Focus Area', 'Project Title', 'Summary (The What)', 'PI(s)', 'Federal', 'Period', 'Similarity']],
+                head: [['Center (Tier)', 'Focus Area', 'Project Title', 'Summary (The What)', 'PI(s)', 'Federal', 'Period']],
                 body: tableBody,
                 styles: { fontSize: 7.5, cellPadding: 4, overflow: 'linebreak', textColor: [51, 65, 85] },
                 headStyles: { fillColor: [15, 23, 42], textColor: [255, 255, 255], fontStyle: 'bold', fontSize: 8 },
@@ -13743,12 +13721,11 @@
                 columnStyles: {
                     0: { cellWidth: 92 },
                     1: { cellWidth: 74 },
-                    2: { cellWidth: 148, fontStyle: 'bold', textColor: [15, 23, 42] },
-                    3: { cellWidth: 180 },
+                    2: { cellWidth: 168, fontStyle: 'bold', textColor: [15, 23, 42] },
+                    3: { cellWidth: 206 },
                     4: { cellWidth: 78 },
                     5: { cellWidth: 54 },
-                    6: { cellWidth: 56 },
-                    7: { cellWidth: 46 }
+                    6: { cellWidth: 56 }
                 },
                 didDrawPage: function (data) {
                     const pageCount = doc.internal.getNumberOfPages();
