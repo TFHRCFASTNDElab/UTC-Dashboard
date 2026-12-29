@@ -27,6 +27,36 @@
         .counter-badge { background: #0ea5e9; color: white; padding: 2px 10px; border-radius: 12px; font-size: 14px; font-weight: bold; margin-left: 10px; min-width: 24px; text-align: center;}
         .total-badge { background: #475569; color: white; padding: 2px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; margin-left: 10px; min-width: 24px; text-align: center;}
 
+        .header-right { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+        .feedback-btn {
+            background: #0ea5e9;
+            color: white;
+            text-decoration: none;
+            padding: 9px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.2s, transform 0.15s;
+            white-space: nowrap;
+        }
+        .feedback-btn:hover { background: #0284c7; transform: translateY(-1px); }
+        .feedback-banner {
+            background: white;
+            padding: 20px 26px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.08);
+            border: 1px solid #e2e8f0;
+            margin-top: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
         /* Portfolio Summary Banner (Figure 5) */
         .summary-banner { background: #0f172a; color: white; padding: 22px 26px; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 4px 10px rgba(15,23,42,0.18); }
         .summary-banner-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 8px; }
@@ -210,14 +240,20 @@
 
     <header>
         <div><h1>UTC Project Dashboard</h1></div>
-        <div class="header-actions">
-            <div class="stat-row">
-                <span style="color: #cbd5e1; font-size: 15px; font-weight: 600;">Matching Projects:</span>
-                <span id="projectCount" class="counter-badge">0</span>
-            </div>
-            <div class="stat-row">
-                <span style="color: #94a3b8; font-size: 12px; font-weight: 500;">Total Projects:</span>
-                <span id="totalProjectCount" class="total-badge">0</span>
+        <div class="header-right">
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSfDh2cohw7_UM0u7MrHsuq1HNUkrC_wVihT-_pjvtvUQ2iM5w/viewform?usp=header"
+               target="_blank" rel="noopener noreferrer" class="feedback-btn">
+                &#128172; Send Feedback
+            </a>
+            <div class="header-actions">
+                <div class="stat-row">
+                    <span style="color: #cbd5e1; font-size: 15px; font-weight: 600;">Matching Projects:</span>
+                    <span id="projectCount" class="counter-badge">0</span>
+                </div>
+                <div class="stat-row">
+                    <span style="color: #94a3b8; font-size: 12px; font-weight: 500;">Total Projects:</span>
+                    <span id="totalProjectCount" class="total-badge">0</span>
+                </div>
             </div>
         </div>
     </header>
@@ -506,6 +542,19 @@
             </tbody>
         </table>
     </div>
+
+    <section class="feedback-banner">
+        <div>
+            <h3 style="margin: 0 0 4px 0; color: #0f172a; font-size: 17px;">Have Feedback or a Data Correction?</h3>
+            <p style="margin: 0; font-size: 13px; color: #64748b;">
+                Share comments, suggest updates, or report an issue with the UTC Project Dashboard.
+            </p>
+        </div>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfDh2cohw7_UM0u7MrHsuq1HNUkrC_wVihT-_pjvtvUQ2iM5w/viewform?usp=header"
+           target="_blank" rel="noopener noreferrer" class="feedback-btn">
+            Open Feedback Form &rarr;
+        </a>
+    </section>
 
     <script>
         Chart.register(ChartDataLabels);
@@ -4890,6 +4939,27 @@
         "federal_funding": "$4,500,000",
         "non_federal_funding": "$4,500,000",
         "performance_period": "01/09/2025 - 12/31/2027",
+        "tier": "National",
+        "focus_area": "Improving the Durability and Extending the Life of Transportation Infrastructure",
+        "url": "https://ncit.pvamu.edu"
+    },
+    {
+        "center": "Prairie View A&M University",
+        "pi_names": [
+            "Kristen Cetin"
+        ],
+        "pi_institutions": [
+            "Michigan State University"
+        ],
+        "project_title": "Project 23 on the Combined Project PDF List-Clean",
+        "keywords": [],
+        "what": "A stakeholder-informed implementation guidance document evaluating local fee structures on untaxed dyed fuel usage.",
+        "why": "Heavy off-road vehicles operating on rural secondary roads cause severe pavement damage without paying motor fuel taxes to fund repairs.",
+        "how": "Conducting literature reviews, surveys of DOTs and county engineers, stakeholder interviews, and financial/policy impact modeling.",
+        "benefits": "County engineers, rural road maintenance agencies, and local policymakers.",
+        "federal_funding": "$75,000",
+        "non_federal_funding": "$75,000",
+        "performance_period": "09/01/2025-08/31/2026",
         "tier": "National",
         "focus_area": "Improving the Durability and Extending the Life of Transportation Infrastructure",
         "url": "https://ncit.pvamu.edu"
@@ -11595,6 +11665,596 @@
         "tier": "Regional",
         "focus_area": "Improving the Mobility of People and Goods",
         "url": "https://depts.washington.edu/pactrans/"
+    },
+    {
+        "center": "Clemson University",
+        "pi_names": [
+            "Yongkai Wu"
+        ],
+        "pi_institutions": [
+            "Clemson University"
+        ],
+        "project_title": "Secure Multi-Modal Transportation Artificial Intelligence (AI) at Run-Time",
+        "keywords": [
+            "Autonomous Vehicle",
+            "Super Intelligence"
+        ],
+        "what": "Creates secure artificial intelligence software prototypes and open-source defense tools for smart transportation systems that can resist cyberattacks while running in real time.",
+        "why": "To prevent hackers from tricking the artificial intelligence systems inside connected and self-driving vehicles, which could compromise safety-critical transportation decisions.",
+        "how": "By discovering new ways attackers can manipulate AI at run-time and building defense frameworks, compression methods, and fusion architectures that keep the AI accurate under attack.",
+        "benefits": "Helps transportation agencies, autonomous vehicle developers, and the public by making connected and self-driving vehicle perception systems safer and more reliable on the road.",
+        "federal_funding": "$113,948",
+        "non_federal_funding": "$129,722",
+        "performance_period": "03/01/2026 - 02/28/2027",
+        "tier": "National",
+        "focus_area": "Reducing Transportation Cybersecurity Risks",
+        "url": "https://www.clemson.edu/cecas/tracr"
+    },
+    {
+        "center": "Clemson University",
+        "pi_names": [
+            "Z. Berkay Celik"
+        ],
+        "pi_institutions": [
+            "Purdue University"
+        ],
+        "project_title": "Compositional Modeling and Attack Analysis of End-to-End Autonomous Vehicles",
+        "keywords": [
+            "Autonomous Vehicle",
+            "Super Intelligence",
+            "Drone"
+        ],
+        "what": "Builds an open-source software testbed and security modeling framework to test how well next-generation autonomous vehicles and drones hold up against cyberattacks.",
+        "why": "To find and fix hidden security gaps in newer all-in-one artificial intelligence driving systems that older testing methods miss.",
+        "how": "By creating formal models of how AI components behave and using an AI-powered vulnerability engine to simulate semantic attacks.",
+        "benefits": "Helps autonomous vehicle and drone developers identify and close critical security gaps before these AI-driven systems are deployed.",
+        "federal_funding": "$107,900",
+        "non_federal_funding": "$110,223",
+        "performance_period": "03/01/2026 - 02/28/2027",
+        "tier": "National",
+        "focus_area": "Reducing Transportation Cybersecurity Risks",
+        "url": "https://www.clemson.edu/cecas/tracr"
+    },
+    {
+        "center": "Clemson University",
+        "pi_names": [
+            "Zulqarnain Khattak"
+        ],
+        "pi_institutions": [
+            "Morgan State University"
+        ],
+        "project_title": "Cyberattack Resilience in Cooperative Driving Automation Using Experimental Data and Federated Agents: Phase II",
+        "keywords": [
+            "Autonomous Vehicle"
+        ],
+        "what": "Develops a secure, decentralized anomaly detection system that protects safety messages shared between connected and automated vehicles.",
+        "why": "To stop hackers from tampering with vehicle-to-vehicle safety data or compromising driver privacy through vulnerable central servers.",
+        "how": "By combining federated learning, where vehicles train models locally without sharing raw data, with tamper-proof blockchain technology to secure the shared model updates.",
+        "benefits": "Helps state transportation agencies like VDOT and everyday travelers by protecting traffic operations and critical infrastructure from cyberattacks.",
+        "federal_funding": "$81,152",
+        "non_federal_funding": "$85,637",
+        "performance_period": "03/01/2026 - 02/28/2027",
+        "tier": "National",
+        "focus_area": "Reducing Transportation Cybersecurity Risks",
+        "url": "https://www.clemson.edu/cecas/tracr"
+    },
+    {
+        "center": "Clemson University",
+        "pi_names": [
+            "Chao Fan"
+        ],
+        "pi_institutions": [
+            "Clemson University"
+        ],
+        "project_title": "SentinelLab: A Plug-in Online Defender Testbed for Connected and Autonomous Vehicle (CAV) Cybersecurity",
+        "keywords": [
+            "Autonomous Vehicle",
+            "Sensor Data"
+        ],
+        "what": "Creates SentinelLab, an active defense testbed that recognizes cyberattacks on connected and automated vehicles and automatically triggers protective responses in simulation.",
+        "why": "To move beyond merely detecting cyberattacks and actually test how well automated defenses prevent unsafe events like hard braking or collisions before vehicles hit public roads.",
+        "how": "By connecting traffic and sensor simulators with a multimodal language model that identifies specific attacks from streaming signals and an online workbench that executes mitigation policies.",
+        "benefits": "Helps researchers and public agencies audit and validate vehicle cyber-defenses, leading to safer, more reliable road travel without slowing down traffic.",
+        "federal_funding": "$227,369",
+        "non_federal_funding": "$220,000",
+        "performance_period": "03/01/2026 - 02/28/2027",
+        "tier": "National",
+        "focus_area": "Reducing Transportation Cybersecurity Risks",
+        "url": "https://www.clemson.edu/cecas/tracr"
+    },
+    {
+        "center": "Clemson University",
+        "pi_names": [
+            "Yunyi Jia"
+        ],
+        "pi_institutions": [
+            "Clemson University"
+        ],
+        "project_title": "Cyber-CAT: Prototyping and Experimental Demonstration of Cyberattack Mitigation in Connected and Automated Traffic (CAT)",
+        "keywords": [
+            "Autonomous Vehicle",
+            "Super Intelligence",
+            "Digital Corridor"
+        ],
+        "what": "Builds a hybrid real-and-virtual testing system and multi-layer defense prototypes to protect connected and automated traffic from cyberattacks.",
+        "why": "To prevent cyberattacks on vehicle-to-everything communications from causing cascading safety failures across interconnected traffic systems.",
+        "how": "By combining physical connected vehicles, roadside infrastructure, and virtual simulations to test Zero-Trust and AI-based intention-sharing defenses.",
+        "benefits": "Provides the US DOT and transportation industry with data and design guidelines to build safer, cyber-resilient traffic corridors.",
+        "federal_funding": "$102,000",
+        "non_federal_funding": "$102,010",
+        "performance_period": "03/01/2026 - 02/28/2027",
+        "tier": "National",
+        "focus_area": "Reducing Transportation Cybersecurity Risks",
+        "url": "https://www.clemson.edu/cecas/tracr"
+    },
+    {
+        "center": "Clemson University",
+        "pi_names": [
+            "Mansoureh Jeihani"
+        ],
+        "pi_institutions": [
+            "Morgan State University"
+        ],
+        "project_title": "Not Specified",
+        "keywords": [],
+        "what": "Studies how human drivers react and make decisions when connected-vehicle warnings or traffic signal information are manipulated by cyberattacks.",
+        "why": "To understand the real-world safety risks when hackers feed drivers false blind-spot warnings or fake traffic signal alerts.",
+        "how": "By testing human volunteers in urban and suburban driving simulators using reusable cyberattack injection modules and running a pilot demonstration with the Maryland MVA.",
+        "benefits": "Provides reusable testing tools and standardized attack scenarios that help researchers and agencies evaluate and improve driver safety under cyber threats.",
+        "federal_funding": "$80,000",
+        "non_federal_funding": "$88,244",
+        "performance_period": "03/01/2026 - 02/28/2027",
+        "tier": "National",
+        "focus_area": "Reducing Transportation Cybersecurity Risks",
+        "url": "https://www.clemson.edu/cecas/tracr"
+    },
+    {
+        "center": "Clemson University",
+        "pi_names": [
+            "Not specified"
+        ],
+        "pi_institutions": [
+            "Not specified"
+        ],
+        "project_title": "Not Specified",
+        "keywords": [
+            "Super Intelligence"
+        ],
+        "what": "Develops PRICEGUARD, an open-source simulation framework to detect and stop cyberattacks that tamper with public electric vehicle (EV) charging prices.",
+        "why": "To prevent hackers from manipulating EV charging prices, which can overload the electric power grid, disrupt travel, and cause financial losses for drivers.",
+        "how": "By using generative AI to model realistic pricing attacks, a multi-layer detector to catch stealthy price changes, and a grid-aware controller to stabilize charging power and pricing.",
+        "benefits": "Protects EV drivers from financial loss and mobility disruptions while keeping the electric grid stable and trustworthy.",
+        "federal_funding": "$118,273",
+        "non_federal_funding": "$118,291",
+        "performance_period": "03/01/2026 - 02/28/2027",
+        "tier": "National",
+        "focus_area": "Reducing Transportation Cybersecurity Risks",
+        "url": "https://www.clemson.edu/cecas/tracr"
+    },
+    {
+        "center": "Clemson University",
+        "pi_names": [
+            "Not specified"
+        ],
+        "pi_institutions": [
+            "Not specified"
+        ],
+        "project_title": "Not Specified",
+        "keywords": [],
+        "what": "Develops secure live migration techniques that allow running software services to move smoothly between electronic control units inside modern vehicles.",
+        "why": "To keep software-defined vehicles running safely without interruption during cyberattacks, security updates, or hardware failures.",
+        "how": "By designing and testing methods to securely transfer virtual machine-based vehicle workloads from one onboard computer unit to another in real time.",
+        "benefits": "Improves the security and reliability of next-generation vehicles by enabling real-time upgrades and rapid recovery from cyber incidents.",
+        "federal_funding": "$87,000",
+        "non_federal_funding": "$92,813",
+        "performance_period": "03/01/2026 - 02/28/2027",
+        "tier": "National",
+        "focus_area": "Reducing Transportation Cybersecurity Risks",
+        "url": "https://www.clemson.edu/cecas/tracr"
+    },
+    {
+        "center": "Clemson University",
+        "pi_names": [
+            "Mizanur Rahman"
+        ],
+        "pi_institutions": [
+            "The University of Alabama Tuscaloosa"
+        ],
+        "project_title": "Not Specified",
+        "keywords": [
+            "Super Intelligence"
+        ],
+        "what": "Builds and field-tests an AI-enabled, quantum-resistant encryption system for vehicle-to-everything (C-V2X) communications.",
+        "why": "To protect connected vehicle safety messages from future quantum-computer attacks without slowing down real-time communication on the road.",
+        "how": "By using artificial intelligence and federated learning to dynamically manage post-quantum cryptography and homomorphic encryption in real-world testbeds.",
+        "benefits": "Helps keep transportation networks secure, supports US leadership in transportation cybersecurity, and ensures the safe, efficient movement of goods and workers.",
+        "federal_funding": "$152,235",
+        "non_federal_funding": "$152,273",
+        "performance_period": "03/01/2026 - 02/28/2027",
+        "tier": "National",
+        "focus_area": "Reducing Transportation Cybersecurity Risks",
+        "url": "https://www.clemson.edu/cecas/tracr"
+    },
+    {
+        "center": "Clemson University",
+        "pi_names": [
+            "Mizanur Rahman"
+        ],
+        "pi_institutions": [
+            "The University of Alabama Tuscaloosa"
+        ],
+        "project_title": "Not Specified",
+        "keywords": [
+            "Autonomous Vehicle"
+        ],
+        "what": "Addresses the need for complementary, backup positioning, navigation, and timing (PNT) capabilities that can operate independently when satellite GPS signals fail.",
+        "why": "To prevent autonomous and connected systems from losing navigation and timing when weak GPS signals are jammed, spoofed, or blocked in cities and indoors.",
+        "how": "By developing interoperable backup PNT capabilities capable of sustaining precision timing and navigation during satellite outages or cyberattacks.",
+        "benefits": "Protects critical transportation infrastructure and autonomous systems from single-point failures during GPS disruptions or cyberattacks.",
+        "federal_funding": "$145,866",
+        "non_federal_funding": "$151,097",
+        "performance_period": "03/01/2026 - 02/28/2027",
+        "tier": "National",
+        "focus_area": "Reducing Transportation Cybersecurity Risks",
+        "url": "https://www.clemson.edu/cecas/tracr"
+    },
+    {
+        "center": "Clemson University",
+        "pi_names": [
+            "Zhenkai Zhang"
+        ],
+        "pi_institutions": [
+            "Clemson University"
+        ],
+        "project_title": "Guiding Electronic Control Unit (ECU) Firmware Fuzzing with Hardware-Level Side-Channel Feedback",
+        "keywords": [
+            "Autonomous Vehicle"
+        ],
+        "what": "Creates a security testing framework that finds hidden software vulnerabilities inside encrypted automotive electronic control units (ECUs).",
+        "why": "To uncover zero-day security flaws in critical vehicle control computers before hackers can exploit them to compromise vehicle safety or user data.",
+        "how": "By measuring electromagnetic signals given off by vehicle hardware during operation to guide automated fuzzing tests over the vehicle's CAN bus without needing source code.",
+        "benefits": "Enhances vehicle cybersecurity for manufacturers and drivers by enabling security testing on proprietary, encrypted vehicle firmware that traditional tools cannot inspect.",
+        "federal_funding": "$119,626",
+        "non_federal_funding": "$127,458",
+        "performance_period": "03/01/2026 - 02/28/2027",
+        "tier": "National",
+        "focus_area": "Reducing Transportation Cybersecurity Risks",
+        "url": "https://www.clemson.edu/cecas/tracr"
+    },
+    {
+        "center": "Clemson University",
+        "pi_names": [
+            "Rong Ge"
+        ],
+        "pi_institutions": [
+            "Clemson University"
+        ],
+        "project_title": "A Novel Hybrid Attack Model and a Quantum-Infused Hybrid Defense Method for Resilient Perception of Autonomous Vehicles",
+        "keywords": [
+            "Autonomous Vehicle",
+            "Sensor Data"
+        ],
+        "what": "Develops a quantum-enhanced detector prototype to protect autonomous vehicle cameras from digital attacks that alter or erase objects in driving scenes.",
+        "why": "To prevent cyberattacks from tricking self-driving car cameras into misreading traffic signs or failing to see pedestrians.",
+        "how": "By building a hybrid attack simulator to test camera vulnerabilities and pairing parameterized quantum circuits with classical deepfake detection on connected-vehicle testbeds.",
+        "benefits": "Makes autonomous vehicle perception safer and more trustworthy in real-time driving conditions by catching manipulated camera feeds.",
+        "federal_funding": "$84,247",
+        "non_federal_funding": "$85,836",
+        "performance_period": "03/01/2026 - 02/28/2027",
+        "tier": "National",
+        "focus_area": "Reducing Transportation Cybersecurity Risks",
+        "url": "https://www.clemson.edu/cecas/tracr"
+    },
+    {
+        "center": "University of Texas at Austin",
+        "pi_names": [
+            "Chandra R. Bhat"
+        ],
+        "pi_institutions": [
+            "University of Texas at Austin"
+        ],
+        "project_title": "A Virtual Reality Framework for Analyzing Pedestrian Crossing Behavior and Decision-Making Factors",
+        "keywords": [],
+        "what": "This project creates a virtual reality testing framework to study how pedestrians make decisions when crossing busy intersections.",
+        "why": "Pedestrian deaths have risen sharply in recent years, and traditional crash studies do not capture split-second choices like hesitation or jaywalking that put people at risk.",
+        "how": "By placing participants in realistic, controlled virtual reality simulations of signalized intersections and combining that behavioral data with social and demographic information.",
+        "benefits": "Urban planners, communities, and pedestrians\u2014especially in higher-risk or low-income groups\u2014benefit from safer street designs and better-informed safety standards.",
+        "federal_funding": "$75,000",
+        "non_federal_funding": "$75,000",
+        "performance_period": "06/01/2025-05/31/2026",
+        "tier": "National",
+        "focus_area": "Improving the Mobility of People and Goods",
+        "url": "https://tbd.ctr.utexas.edu"
+    },
+    {
+        "center": "University of Texas at Austin",
+        "pi_names": [
+            "Stephen D. Boyles"
+        ],
+        "pi_institutions": [
+            "University of Texas at Austin"
+        ],
+        "project_title": "Multimodal Freight Network Capacity and Resilience Under Demand Shifts",
+        "keywords": [],
+        "what": "This project builds computer simulation models to spot bottlenecks in port and freight shipping networks when demand or capacity changes.",
+        "why": "Shifts in manufacturing, competition between shipping modes, and natural or human-made disruptions can overload ports and delay the movement of goods.",
+        "how": "By combining data from waterways, ports, and land transport to simulate \"what-if\" scenarios for the Port of Houston freight network.",
+        "benefits": "Port operators, freight carriers, policymakers, and consumers benefit from more reliable supply chains and better resource allocation during disruptions.",
+        "federal_funding": "$120,000",
+        "non_federal_funding": "$120,000",
+        "performance_period": "09/01/2025-08/31/2027",
+        "tier": "National",
+        "focus_area": "Improving the Mobility of People and Goods",
+        "url": "https://tbd.ctr.utexas.edu"
+    },
+    {
+        "center": "University of Texas at Austin",
+        "pi_names": [
+            "Ming Zhang"
+        ],
+        "pi_institutions": [
+            "University of Texas at Austin"
+        ],
+        "project_title": "Do Millennials and Zoomers Participate in Teleactivities More and Travel Less Than Older Generations?",
+        "keywords": [],
+        "what": "This project studies how working from home and other online activities affect how much Millennials and Gen Z travel compared to older generations.",
+        "why": "Since Millennials and Gen Z make up over 42% of the U.S. population, cities need to know whether their digital habits reduce overall driving and change how transportation systems are used.",
+        "how": "By analyzing national time-use survey data from 2018 to 2024 to compare at-home digital activities, out-of-home trips, and travel modes across age groups before, during, and after the pandemic.",
+        "benefits": "Transportation planners, businesses, and city policymakers benefit from more accurate forecasts of future travel demand and urban land use needs.",
+        "federal_funding": "$100,000",
+        "non_federal_funding": "$108,000",
+        "performance_period": "06/01/2025-08/31/2026",
+        "tier": "National",
+        "focus_area": "Improving the Mobility of People and Goods",
+        "url": "https://tbd.ctr.utexas.edu"
+    },
+    {
+        "center": "University of Texas at Austin",
+        "pi_names": [
+            "Yanbing Wang"
+        ],
+        "pi_institutions": [
+            "University of Texas at Austin; Arizona State University (specific campus not specified in retrieved text)"
+        ],
+        "project_title": "Behavior-Aware Evaluation of Emerging Vehicular Technologies",
+        "keywords": [],
+        "what": "This project creates a digital testbed and web dashboard to evaluate how real drivers react to connected and automated vehicle technologies.",
+        "why": "New safety and traffic tools like speed advisories only work if drivers actually trust, understand, and follow them on the road.",
+        "how": "By combining traffic simulations with behavioral science models and testing them on real-world road corridors in Tennessee and Chicago.",
+        "benefits": "Transportation agencies, technology developers, and everyday drivers benefit from smarter deployment of vehicle technologies that match real human behavior.",
+        "federal_funding": "$50,000 (total; federal/non-federal split not specified)",
+        "non_federal_funding": "Not specified",
+        "performance_period": "06/01/2025-05/31/2026",
+        "tier": "National",
+        "focus_area": "Improving the Mobility of People and Goods",
+        "url": "https://tbd.ctr.utexas.edu"
+    },
+    {
+        "center": "University of Texas at Austin",
+        "pi_names": [
+            "Don MacKenzie"
+        ],
+        "pi_institutions": [
+            "University of Texas at Austin; University of Washington (specific campus not specified in retrieved text)"
+        ],
+        "project_title": "Determinants of Vehicle Holding Time and Scrappage",
+        "keywords": [
+            "Super Intelligence"
+        ],
+        "what": "This project investigates why Americans are keeping their cars longer and what drives decisions to sell or retire older vehicles.",
+        "why": "With the average U.S. vehicle age hitting a record 12.6 years, planners need to understand how long older cars stay on the road to forecast traffic, emissions, and the adoption of newer technologies like electric vehicles.",
+        "how": "By using statistical and machine learning models on large datasets of vehicle history reports and online used-car listings.",
+        "benefits": "Policymakers, auto industry planners, and environmental modelers benefit from better forecasts of fleet turnover and the spread of cleaner vehicle technologies.",
+        "federal_funding": "$60,000 (listed as $60,000/120,000; exact split not specified)",
+        "non_federal_funding": "Not specified (listed as $60,000/120,000)",
+        "performance_period": "06/01/2025-05/31/2026",
+        "tier": "National",
+        "focus_area": "Improving the Mobility of People and Goods",
+        "url": "https://tbd.ctr.utexas.edu"
+    },
+    {
+        "center": "University of Texas at Austin",
+        "pi_names": [
+            "Patricia Mokhtarian"
+        ],
+        "pi_institutions": [
+            "Not specified in retrieved text"
+        ],
+        "project_title": "Not Specified in Retrieved Text",
+        "keywords": [],
+        "what": "This project tests whether adding a short set of attitude questions to travel surveys improves how researchers predict people's travel choices.",
+        "why": "Long attitude surveys are costly and burdensome, so planners need to know if a few key questions can still capture why people choose certain ways to travel.",
+        "how": "By comparing four different statistical and latent class travel behavior models using data from the 2024 Transportation Heartbeat of America Survey.",
+        "benefits": "Travel demand modelers and government transportation agencies benefit from more efficient surveys and more accurate travel predictions.",
+        "federal_funding": "$100,773",
+        "non_federal_funding": "$146,767",
+        "performance_period": "06/01/2025-05/31/2026",
+        "tier": "National",
+        "focus_area": "Improving the Mobility of People and Goods",
+        "url": "https://tbd.ctr.utexas.edu"
+    },
+    {
+        "center": "University of Texas at Austin",
+        "pi_names": [
+            "Lyra Chen",
+            "Cynthia Chen"
+        ],
+        "pi_institutions": [
+            "Not specified in retrieved text"
+        ],
+        "project_title": "Not Specified in Retrieved Text",
+        "keywords": [],
+        "what": "This project improves methods for predicting how many people will visit specific places like restaurants, parks, stores, and museums.",
+        "why": "Standard travel models look at large neighborhoods rather than individual locations, and mobile GPS data often has location errors that make short-term forecasts unreliable.",
+        "how": "By analyzing GPS traces and mobile app check-in data while accounting for differences in local land use and spatial accuracy.",
+        "benefits": "Local transportation departments and small businesses benefit from better forecasts to plan street changes, staffing, inventory, and store locations.",
+        "federal_funding": "$90,000 (total; federal/non-federal split not specified)",
+        "non_federal_funding": "Not specified",
+        "performance_period": "06/01/2025-05/31/2026",
+        "tier": "National",
+        "focus_area": "Improving the Mobility of People and Goods",
+        "url": "https://tbd.ctr.utexas.edu"
+    },
+    {
+        "center": "University of Texas at Austin",
+        "pi_names": [
+            "Yiqiao Li",
+            "Jie Wei",
+            "Camille Kamga"
+        ],
+        "pi_institutions": [
+            "University of Texas at Austin; The City College of New York (specific campus per PI not specified in retrieved text)"
+        ],
+        "project_title": "Leveraging Vision-Language Models for Efficient Understanding of Vulnerable Roadway Users via a Multimodal Traffic Sensing Approach",
+        "keywords": [
+            "Super Intelligence",
+            "Sensor Data",
+            "LiDAR"
+        ],
+        "what": "This project builds a self-learning AI system that automatically analyzes intersection video and 3D sensor data to better track pedestrians and cyclists.",
+        "why": "Protecting vulnerable road users like pedestrians and cyclists requires detailed traffic data, but manually labeling hours of video and sensor footage is slow and expensive.",
+        "how": "By using multimodal large language models and vision-language models on camera footage and LiDAR scans to automatically label and detect road user behaviors like jaywalking.",
+        "benefits": "City traffic engineers, urban designers, pedestrians, and cyclists benefit from faster safety diagnostics and street designs that better protect people outside of cars.",
+        "federal_funding": "$180,000 (total; federal/non-federal split not specified)",
+        "non_federal_funding": "Not specified",
+        "performance_period": "06/01/2025-05/31/2026",
+        "tier": "National",
+        "focus_area": "Improving the Mobility of People and Goods",
+        "url": "https://tbd.ctr.utexas.edu"
+    },
+    {
+        "center": "University of Texas at Austin",
+        "pi_names": [
+            "Not specified in retrieved text"
+        ],
+        "pi_institutions": [
+            "University of Texas at Austin; The City College of New York"
+        ],
+        "project_title": "Measuring the Last-Mile: Leveraging Synthetic Data to Evaluate the Effects of Urban Freight Interventions",
+        "keywords": [],
+        "what": "This project creates realistic, anonymized synthetic truck route data to help cities evaluate local delivery policies.",
+        "why": "Cities need detailed data on delivery trucks to manage urban freight, but real truck GPS data is often private or unavailable at the neighborhood level.",
+        "how": "By using machine learning to encode real truck GPS patterns and public data into simulated, privacy-safe truck paths between city zones.",
+        "benefits": "Urban planners and local communities benefit from better-informed freight policies without compromising business or driver privacy.",
+        "federal_funding": "Not specified in retrieved text",
+        "non_federal_funding": "Not specified in retrieved text",
+        "performance_period": "Not specified in retrieved text",
+        "tier": "National",
+        "focus_area": "Improving the Mobility of People and Goods",
+        "url": "https://tbd.ctr.utexas.edu"
+    },
+    {
+        "center": "University of Texas at Austin",
+        "pi_names": [
+            "Rounaq Basu",
+            "Subhrajit Guhathakurta"
+        ],
+        "pi_institutions": [
+            "Not specified in retrieved text"
+        ],
+        "project_title": "Not Specified in Retrieved Text",
+        "keywords": [
+            "Sensor Data"
+        ],
+        "what": "This project studies how extreme heat changes how people travel in Atlanta and builds a 'cool' routing app for walking and biking.",
+        "why": "Extreme summer heat makes walking, biking, and waiting for transit dangerous and uncomfortable, yet little is known about how people adjust their daily trips to cope.",
+        "how": "By combining weather sensor measurements, shade and microclimate models, and anonymized cellphone movement data across different neighborhoods.",
+        "benefits": "Atlanta residents, pedestrians, cyclists, and regional planners benefit from safer, cooler travel routes and heat-resilient transportation planning.",
+        "federal_funding": "$102,842 (total; federal/non-federal split not specified)",
+        "non_federal_funding": "Not specified",
+        "performance_period": "06/01/2025-08/31/2026",
+        "tier": "National",
+        "focus_area": "Improving the Mobility of People and Goods",
+        "url": "https://tbd.ctr.utexas.edu"
+    },
+    {
+        "center": "University of Texas at Austin",
+        "pi_names": [
+            "Xuegang (Jeff) Ban"
+        ],
+        "pi_institutions": [
+            "University of Texas at Austin; University of Washington (specific campus not specified in retrieved text)"
+        ],
+        "project_title": "Real-Time Transportation Origin-Destination Demand Estimation Using Multimodality Data",
+        "keywords": [
+            "Super Intelligence",
+            "Sensor Data"
+        ],
+        "what": "This project develops a system that estimates where travelers are coming from and going in real time by combining multiple types of traffic data.",
+        "why": "Cities often lack enough roadside sensors to track live traffic demand, which limits their ability to adjust traffic signals, transit schedules, or emergency responses quickly.",
+        "how": "By blending traffic count time series, smartphone and vehicle GPS trajectories, and text from traffic reports or social media using graph models and large language models.",
+        "benefits": "Traffic managers, transit agencies, ride-hailing services, and emergency responders benefit from faster, more accurate real-time traffic management.",
+        "federal_funding": "$60,000 (total; federal/non-federal split not specified)",
+        "non_federal_funding": "Not specified",
+        "performance_period": "06/01/2025-05/31/2025",
+        "tier": "National",
+        "focus_area": "Improving the Mobility of People and Goods",
+        "url": "https://tbd.ctr.utexas.edu"
+    },
+    {
+        "center": "University of Texas at Austin",
+        "pi_names": [
+            "Alison Conway"
+        ],
+        "pi_institutions": [
+            "Not specified in retrieved text"
+        ],
+        "project_title": "Not Specified in Retrieved Text",
+        "keywords": [],
+        "what": "This project measures how often households request home services (like repairs or maintenance) compared to package deliveries.",
+        "why": "While online shopping deliveries are widely studied, trips made by service providers to people's homes are an overlooked part of neighborhood traffic.",
+        "how": "By analyzing national survey data from the Transportation Heartbeat of America survey to model how household traits and locations drive service and delivery trips.",
+        "benefits": "Transportation planners and researchers benefit from a clearer picture of all home-based commercial trips when planning local streets and curb space.",
+        "federal_funding": "$130,000 (total; federal/non-federal split not specified)",
+        "non_federal_funding": "Not specified",
+        "performance_period": "06/01/2025-08/31/2026",
+        "tier": "National",
+        "focus_area": "Improving the Mobility of People and Goods",
+        "url": "https://tbd.ctr.utexas.edu"
+    },
+    {
+        "center": "University of Texas at Austin",
+        "pi_names": [
+            "Sof\u00eda P\u00e9rez-Guzm\u00e1n"
+        ],
+        "pi_institutions": [
+            "University of Texas at Austin; Georgia Institute of Technology (specific campus not specified in retrieved text)"
+        ],
+        "project_title": "Understanding Business Choice Behavior for Sidewalk Autonomous Delivery Robots",
+        "keywords": [
+            "Autonomous Vehicle"
+        ],
+        "what": "This project studies why food retailers choose to adopt and keep using sidewalk delivery robots for local orders.",
+        "why": "Most research looks at how pedestrians feel about delivery robots, leaving out the business owners who actually decide whether to use them.",
+        "how": "By interviewing business managers around Georgia Tech, analyzing local neighborhood factors, and surveying managers in U.S. downtowns where delivery robots operate.",
+        "benefits": "Urban planners, delivery robot developers, and local food businesses benefit from practical insights that make last-mile city deliveries more efficient and sustainable.",
+        "federal_funding": "$89,974 (total; federal/non-federal split not specified)",
+        "non_federal_funding": "Not specified",
+        "performance_period": "06/01/2025-05/31/2026",
+        "tier": "National",
+        "focus_area": "Improving the Mobility of People and Goods",
+        "url": "https://tbd.ctr.utexas.edu"
+    },
+    {
+        "center": "University of Texas at Austin",
+        "pi_names": [
+            "Not specified in retrieved text"
+        ],
+        "pi_institutions": [
+            "University of Texas at Austin; Arizona State University"
+        ],
+        "project_title": "Understanding the Impact of Telecommuting on Public Transit Ridership Before and After the Pandemic",
+        "keywords": [],
+        "what": "This project measures how remote work has changed public transit ridership before and after the COVID-19 pandemic.",
+        "why": "With hybrid work here to stay, transit agencies need to understand how telecommuting affects ridership so they can plan routes and budgets accurately.",
+        "how": "By using statistical treatment-effect models to compare transit use among telecommuters and non-telecommuters over time.",
+        "benefits": "Public transit agencies, city planners, and commuters benefit from transit services and long-range plans that better match modern work schedules.",
+        "federal_funding": "Not specified in retrieved text",
+        "non_federal_funding": "Not specified in retrieved text",
+        "performance_period": "Not specified in retrieved text",
+        "tier": "National",
+        "focus_area": "Improving the Mobility of People and Goods",
+        "url": "https://tbd.ctr.utexas.edu"
     }
 ];
         const rawUtcData = [
@@ -12824,7 +13484,7 @@
         navAttributionLayer.createTile = () => document.createElement('div');
         usgsNavGroup.addLayer(navAttributionLayer);
 
-        const NAV_ITEM_BASE = 'https://cdn.arcgis.com/sharing/rest/content/items/63c47b7177f946b49902c24129b87252/resources';
+        const NAV_ITEM_BASE = 'https://cdn.arcgis.com/sharing/rest/content/items/33136781867443bdac972cc916da8c59/resources';
         const V2_BASE = 'https://basemaps.arcgis.com/arcgis/rest/services/World_Basemap_v2/VectorTileServer';
 
         fetch(`${NAV_ITEM_BASE}/styles/root.json`)
